@@ -11,8 +11,8 @@ button:hover:after,a:hover:after{content:"";position:absolute;left:0;right:0;bot
 button:hover:after{bottom:.15em}
 @media(min-width:751px) and (aspect-ratio > 1/1){
 main{padding:0;min-height:0;margin-block:max(0px,calc(50svh - 28.575vw),13.424svh);grid-template-rows:auto 1fr auto;height:min(56.25vw,72svh)}
-button.left{align-self:start;transform:translateY(calc(-8.525% - 4px))}
-a.left{align-self:end;transform:translateY(calc(14.754% + 4px))}
+main{position:relative}main h1.left{grid-area:1/1/4/2}main :is(button,a).left{position:absolute;margin:0;left:11.25%;width:max-content}button.left{top:0;transform:translateY(calc(-8.525% - 18px))}
+a.left{bottom:0;transform:translateY(calc(14.754% + 18px))}
 article>.desktop:nth-child(2){transform:translateY(-.672%)}
 article>.desktop:nth-child(4){transform:translateY(-3.186%)}
 }
