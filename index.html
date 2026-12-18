@@ -19,7 +19,7 @@ article>.desktop:nth-child(4){transform:translateY(-3.186%)}
 h1{width:47%;margin-block:0;position:relative;top:3%}
 img,svg{display:block;width:100%;fill:currentColor;overflow:visible}
 section{grid-area:1/2/4/3;position:relative;aspect-ratio:4/5;width:100%}
-#photo{width:100%;height:100%;object-fit:cover;position:absolute}
+#photo{box-shadow:0 2px 4px rgb(22 0 4 / 16%),0 clamp(6px,1.2svh,15px) clamp(14px,2.6svh,32px) -5px rgb(22 0 4 / 32%);width:100%;height:100%;object-fit:cover;position:absolute}
 article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mobile,[hidden]{display:none}
@@ -27,7 +27,7 @@ article{position:absolute;inset:0;display:flex;flex-direction:column;justify-con
 main{padding:6vw;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:7vw;align-content:center}
 .left{margin:0}button,a{font-size:24px}button{grid-area:1/2}h1{grid-area:1/1;width:min(53vw,265px)}section{grid-area:2/1/3/3;width:min(88vw,51svh);justify-self:center}a{font-size:19px;grid-area:3/1/4/3}
 section:has(article:not([hidden])){width:min(88vw,510px);aspect-ratio:auto}article{position:static;gap:32px}.desktop{display:none}.mobile{display:block}}
-@media(prefers-reduced-motion:no-preference){section>*{animation:fade .4s ease}@keyframes fade{from{opacity:0}}}
+@media(prefers-reduced-motion:no-preference){h1{animation:fade .72s ease-out both}#photo{animation:fade .9s .12s ease-out both}article{animation:fade .4s ease}@keyframes fade{from{opacity:0}}}
 @media(prefers-contrast:more){body{color:white}}
 </style>
 <main>
