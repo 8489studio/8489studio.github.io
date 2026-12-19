@@ -30,13 +30,13 @@ main{padding:6vw;grid-template-columns:1fr auto;grid-template-rows:auto auto aut
 section:has(article:not([hidden])){width:min(88vw,510px);aspect-ratio:auto}article{position:static;gap:32px}.desktop{display:none}.mobile{display:block}}
 @media(prefers-reduced-motion:no-preference){h1{animation:fade .72s ease-out both}#photo{animation:fade .9s .12s ease-out both}article{animation:fade .4s ease}@keyframes fade{from{opacity:0}}}
 @media(prefers-contrast:more){body{color:white}}
-article footer{position:absolute;top:calc(100% + 30px);left:0;right:0;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+article footer{position:absolute;top:calc(100% + 30px);left:0;right:0;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:4px;font-size:14px}
 @media(min-width:751px) and (aspect-ratio > 1/1){
 body{container-type:inline-size}
 article footer{left:calc(0px - 47cqw);right:auto;width:94cqw}
 }
 article footer a{font-size:inherit}
-article footer a:before{inset:-14px -5px}
+article footer a:before{inset:-14px -5px -3px}
 @media(max-width:750px),(max-aspect-ratio:1/1){article footer{position:static;margin-top:-10px}}
 </style>
 <main>
