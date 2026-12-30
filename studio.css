@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+body{margin:0;background:#F7F1E5;color:#000}
+main{width:min(100%,128svh);margin:calc(50svh - min(30vw,38.4svh)) auto;position:relative;aspect-ratio:5/3}
+img,svg{display:block;width:100%;height:auto}
+svg{overflow:visible;fill:currentColor}
+a{display:block;position:relative;color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+a:before{content:"";position:absolute;inset:-.25em}
+nav a:hover:after,.email:hover:after,footer a:hover:after{content:"";position:absolute;left:0;right:0;bottom:-.16em;border-bottom:1px solid}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1{margin:0;width:11.75%;position:absolute;left:11.25%;top:0}
+h1 a{display:flow-root}
+.brand{width:98.65%;margin:-3.626% auto 0}
+.subtitle{margin-top:2.6%}
+.photo,.bio{position:absolute;left:50%;top:0;width:45%;height:100%;object-fit:cover}
+nav{position:absolute;left:11.25%;bottom:0;width:4.7%;display:grid;gap:min(1.24vw,1.587svh);justify-items:start}
+nav a{width:100%}
+nav .about{width:81.6%}
+.project-list{position:absolute;left:11.25%;width:10.53%;top:50%;transform:translateY(-50%)}
+.copy{position:absolute;top:-.25%;left:.166%;width:99.75%}
+.services{position:absolute;top:48.756%;width:100%}
+.email{position:absolute;left:50%;bottom:0;width:10.52%}
+footer{display:flex;align-items:baseline;justify-content:space-between;position:absolute;right:5%;bottom:0;width:12.8%}
+footer a{width:36%}
+footer span{width:54.5%}
+.project footer{bottom:auto;top:102%}
+.mobile{display:none}
+@media(max-width:750px),(max-aspect-ratio:1/1){
+main{width:min(88vw,51svh);margin:0 auto;min-height:100svh;aspect-ratio:auto;padding:6vw 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,6vw,42px)}
+main.about,main.project{width:min(88vw,510px)}
+main>*{position:static;transform:none}
+h1{width:min(24vw,106px)}
+.photo,.bio{width:100%;height:auto}
+.photo{aspect-ratio:3/4}
+.copy,.services{display:none}
+.mobile{display:block}
+.mobile+.mobile{margin-top:10%}
+.project-list{width:clamp(98px,30vw,120px)}
+nav{width:100%;display:flex;justify-content:space-between;align-items:baseline}
+nav .about{width:39px}
+nav .project{width:48px}
+.email{width:116px}
+footer{width:173px;align-self:flex-end}
+footer a:before,nav a:before,.email:before{inset:-12px -5px}
+.about nav,.project nav{margin-top:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+h1{animation:appear .72s both}
+.photo{animation:appear .9s .12s both}
+.bio,.project-list{animation:appear .4s both}
+@keyframes appear{from{opacity:0}}
+}
