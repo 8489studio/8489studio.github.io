@@ -26,23 +26,35 @@ footer span{width:54.5%}
 .project footer{bottom:auto;top:102%}
 .mobile{display:none}
 @media(max-width:750px),(max-aspect-ratio:1/1){
-main{width:min(88vw,51svh);margin:0 auto;min-height:100svh;aspect-ratio:auto;padding:6vw 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,6vw,42px)}
-main.about,main.project{width:min(88vw,510px)}
-main>*{position:static;transform:none}
-h1{width:min(24vw,106px)}
-.photo,.bio{width:100%;height:auto}
-.photo{aspect-ratio:3/4}
+/* Keep photo, links, and text in the normal flow on small screens. */
+main,main.about,main.project{
+ width:min(88vw,510px);margin:0 auto;min-height:100vh;min-height:100svh;
+ aspect-ratio:auto;padding:clamp(24px,6vw,44px) 0;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-content:center;align-items:center;row-gap:clamp(23px,5.8vw,34px)
+}
+main.home,main.project{width:min(88vw,clamp(260px,calc(75svh - 142px),510px))}
+main>h1,main>.photo,main>.bio,main>.project-list,main>nav,main>.email,main>footer{
+ position:static;inset:auto;transform:none;min-width:0
+}
+h1{width:clamp(80px,23vw,106px);grid-area:1/1;justify-self:start}
+.project-list{width:clamp(100px,29vw,122px);grid-area:1/2;justify-self:end}
+.photo,.bio{grid-area:2/1/3/3;width:100%;height:auto}
+.photo{aspect-ratio:3/4;object-fit:contain}
 .copy,.services{display:none}
 .mobile{display:block}
 .mobile+.mobile{margin-top:10%}
-.project-list{width:clamp(98px,30vw,120px)}
-nav{width:100%;display:flex;justify-content:space-between;align-items:baseline}
-nav .about{width:39px}
-nav .project{width:48px}
-.email{width:116px}
-footer{width:173px;align-self:flex-end}
-footer a:before,nav a:before,.email:before{inset:-12px -5px}
-.about nav,.project nav{margin-top:4px}
+nav{grid-area:3/1;display:flex;width:max-content;align-items:baseline}
+.home nav{grid-column:1/3;width:100%;justify-content:space-between}
+nav .about{width:42px}
+nav .project{width:51px}
+.email{grid-area:3/2;width:120px;justify-self:end}
+footer{grid-area:4/1/5/3;width:177px;justify-self:end}
+.project footer{grid-area:3/2}
+footer a:before,nav a:before,.email:before{inset:-13px -5px}
+}
+@media(max-height:580px) and (max-width:750px){
+ main.home,main.project{width:min(88vw,380px)}
 }
 @media(prefers-reduced-motion:no-preference){
 h1{animation:appear .72s both}
